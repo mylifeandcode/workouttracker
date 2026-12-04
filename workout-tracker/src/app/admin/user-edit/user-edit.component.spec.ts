@@ -66,7 +66,7 @@ describe('UserEditComponent', () => {
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
     vi.spyOn(router, 'navigate').mockResolvedValue(true); //No routes are registered, so don't let a real navigation run
-    fixture.componentRef.setInput('userId', 5);
+    fixture.componentRef.setInput('id', '5'); //Simulate the :id route param binding (withComponentInputBinding)
     fixture.detectChanges();
   });
 
