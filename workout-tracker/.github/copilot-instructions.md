@@ -2,7 +2,7 @@
 
 ## Project Snapshot
 
-- Angular 21 standalone application bootstrapped with `bootstrapApplication` in [src/main.ts](../src/main.ts).
+- Zoneless Angular 22 standalone application bootstrapped with `bootstrapApplication` in [src/main.ts](../src/main.ts).
 - App-wide providers and startup behavior live in [src/app/app.config.ts](../src/app/app.config.ts).
 - Top-level routing lives in [src/app/app.routes.ts](../src/app/app.routes.ts) and lazy-loads feature route files for `admin`, `analytics`, `exercises`, `user`, and `workouts`.
 - The generated API client and types live in [src/app/api](../src/app/api). Treat that folder as generated output unless a task explicitly asks to change generator output.
@@ -10,7 +10,7 @@
 ## Source Of Truth
 
 - Prefer `package.json`, `angular.json`, and the source tree over `README.md`. The README still describes an older Angular CLI/Karma/Protractor setup and is not the current source of truth.
-- There is no additional architecture or contributor documentation in this repo at the moment.
+- [CLAUDE.md](../CLAUDE.md) is the fuller architecture guide (startup ordering, auth/refresh, global HTTP error handling, E2E). Keep this file consistent with it.
 
 ## Commands
 
@@ -20,18 +20,20 @@
 - Development watch build: `npm run watch`
 - Unit tests: `npm run test`
 - Lint: `npm run lint`
+- E2E tests (Playwright): `npm run e2e` (also `e2e-ui`, `e2e-headed`, `e2e-report`)
 - Regenerate OpenAPI client: `npm run gen-api-models`
 
 Notes:
 
 - `npm run test` uses Angular's `@angular/build:unit-test` builder with [src/vitest.config.ts](../src/vitest.config.ts), not Karma.
-- `npm run e2e` exists in `package.json` but there is no `e2e` target in [angular.json](../angular.json). Do not rely on it unless you also add the missing target.
+- `npm run e2e` runs Playwright ([playwright.config.ts](../playwright.config.ts), specs in [e2e/](../e2e)), not an Angular CLI target. It starts its own API (:5601), dev server (:4201) and a disposable `WorkoutTrackerE2E` database, so nothing needs to be running first. Requires the .NET SDK and `sqlcmd` on `PATH`.
 
 ## Architecture
 
 - This repo uses standalone components rather than NgModules. Follow examples like [src/app/app.component.ts](../src/app/app.component.ts) and feature components under `src/app/**`.
 - Routing is split by feature. Keep route changes inside the relevant `*.routes.ts` file.
 - App initialization depends on runtime config loaded from [src/config.json](../src/config.json) inside [src/app/app.config.ts](../src/app/app.config.ts). Changes involving auth, user startup, or API roots must account for that initialization flow.
+- Auth is JWT with silent refresh in [src/app/core/auth.interceptor.ts](../src/app/core/auth.interceptor.ts). Unhandled API failures are reported once by [src/app/core/global-http-error.interceptor.ts](../src/app/core/global-http-error.interceptor.ts), which must stay ahead of `AuthInterceptor` in `HTTP_INTERCEPTORS`; opt out per request with `selfHandled()`.
 - Most CRUD-style services inherit from [src/app/core/_services/api-base/api-base.service.ts](../src/app/core/_services/api-base/api-base.service.ts) and use cached `all$` streams plus `invalidateCache()` after mutations.
 - Some services intentionally do not follow the base CRUD pattern, for example [src/app/workouts/_services/workout.service.ts](../src/app/workouts/_services/workout.service.ts) and [src/app/analytics/_services/analytics.service.ts](../src/app/analytics/_services/analytics.service.ts).
 
@@ -54,7 +56,7 @@ Notes:
 - Be careful with services that read config in constructors. Runtime config is loaded during app initialization, so changing constructor-time config access can create subtle startup ordering bugs.
 - Preserve the existing route guard behavior. Several routes depend on `UserSelectedGuard`, `UserNotSelectedGuard`, `UserIsAdminGuard`, and `UnsavedChangesGuard`.
 - The lint config globally ignores `src/app/api/**`. If a change belongs in generated code, do not expect lint to catch issues there.
-- The app expects a backend at the `apiRoot` from [src/config.json](../src/config.json), which defaults to `http://localhost:5600/api/`. OpenAPI client generation reads the schema from `http://localhost:5600/openapi/v1.json` (see [openapi-ts.config.ts](openapi-ts.config.ts)).
+- The app expects a backend at the `apiRoot` from [src/config.json](../src/config.json), which defaults to `/api/`; [proxy.conf.js](../proxy.conf.js) forwards `/api` to `http://localhost:5600`. OpenAPI client generation reads the schema from `http://localhost:5600/openapi/v1.json` (see [openapi-ts.config.ts](../openapi-ts.config.ts)).
 
 ## Key Files
 
@@ -62,7 +64,9 @@ Notes:
 - Top-level routing: [src/app/app.routes.ts](../src/app/app.routes.ts)
 - Example standalone root component: [src/app/app.component.ts](../src/app/app.component.ts)
 - Shared CRUD service pattern: [src/app/core/_services/api-base/api-base.service.ts](../src/app/core/_services/api-base/api-base.service.ts)
-- Auth header injection: [src/app/core/auth.interceptor.ts](../src/app/core/auth.interceptor.ts)
+- Auth header injection and refresh: [src/app/core/auth.interceptor.ts](../src/app/core/auth.interceptor.ts)
+- Global HTTP error handling: [src/app/core/global-http-error.interceptor.ts](../src/app/core/global-http-error.interceptor.ts), [src/app/core/_http/](../src/app/core/_http)
+- E2E fixtures and page objects: [e2e/support/](../e2e/support)
 - Representative complex form components:
   - [src/app/exercises/exercise-edit/exercise-edit.component.ts](../src/app/exercises/exercise-edit/exercise-edit.component.ts)
   - [src/app/workouts/workout-edit/workout-edit.component.ts](../src/app/workouts/workout-edit/workout-edit.component.ts)
@@ -75,7 +79,7 @@ Notes:
   - `npm run lint`
   - `npm run test`
   - `npm run build`
-- If a change touches initialization, routing, or config-driven services, check for startup regressions rather than relying only on static analysis.
+- If a change touches initialization, routing, or config-driven services, check for startup regressions rather than relying only on static analysis; `npm run e2e` is the strongest check.
 
 ## Test Boundaries
 

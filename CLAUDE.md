@@ -11,7 +11,8 @@ A two-part WorkoutTracker app intended for home use on a private network:
 
 Two companion guides go deeper than this file; read them before working in their area:
 - [workout-tracker/CLAUDE.md](workout-tracker/CLAUDE.md) — the authoritative frontend guide (architecture, startup ordering, services, conventions, testing).
-- [.github/copilot-instructions.md](.github/copilot-instructions.md) — cross-cutting conventions and guardrails for both backend and frontend. (Note: it says ".NET 9"; the solution actually targets `net10.0`.)
+- [.github/copilot-instructions.md](.github/copilot-instructions.md) — cross-cutting conventions and guardrails for both backend and frontend.
+- [docs/domain-model.md](docs/domain-model.md) — Mermaid class diagram of the domain entities and their EF Core relationships.
 
 This file is the big-picture summary that connects the two halves. `README.md` is just screenshots.
 
@@ -33,13 +34,13 @@ This file is the big-picture summary that connects the two halves. `README.md` i
 ## Backend architecture
 
 **Clean-architecture layering with a strict dependency direction** (enforced by project references):
-- `WorkoutTracker.API` — composition root: controllers (kept thin), `Mappers/` (entity↔DTO), `Auth/`, and all startup wiring in [Program.cs](API/WorkoutTracker.API/Program.cs). References Application + Domain + ServiceDefaults.
+- `WorkoutTracker.API` — composition root: controllers (kept thin), `Mappers/` (entity↔DTO), `Auth/`, `Configuration/` (startup config validators such as `CorsOriginValidator`), and all startup wiring in [Program.cs](API/WorkoutTracker.API/Program.cs). References Application + Domain + ServiceDefaults.
 - `WorkoutTracker.Application` — use-case services, organized by feature (`Exercises`, `Resistances`, `Security`, `Users`, `Workouts`, `Shared`), each with `Interfaces/`, `Services/`, `Models/`. References Domain + Repository.
 - `WorkoutTracker.Domain` — entities and business objects, by feature. No outward dependencies.
 - `WorkoutTracker.Repository` — generic `Repository<T>` / `IRepository<T>` abstractions. References Data.
 - `WorkoutTracker.Data` — EF Core `WorkoutsContext`, `EntitySetup/` (Fluent API config), `Migrations/`, and seed helpers.
 - `WorkoutTracker.ServiceDefaults` — Aspire shared defaults (telemetry, health, service discovery).
-- `WorkoutTracker.Tests` — MSTest + Moq + Shouldly, mirroring `Controllers/` and `Services/`, with builders under `TestHelpers/`.
+- `WorkoutTracker.Tests` — MSTest + Moq + Shouldly, mirroring `Auth/`, `Configuration/`, `Controllers/`, `Mappers/` and `Services/`, with builders under `TestHelpers/`.
 
 Keep business rules in Application services, EF specifics in Repository/Data, and out of controllers. Prefer the existing `*Mapper` classes over ad-hoc DTO mapping.
 
@@ -47,7 +48,7 @@ Keep business rules in Application services, EF specifics in Repository/Data, an
 
 **Startup is load-bearing** ([Program.cs](API/WorkoutTracker.API/Program.cs)): on boot it runs `context.Database.Migrate()` (wrapped in a retry loop that tolerates SQL Server still recovering from its data volume — important under Aspire/Docker) then `EnsureSeedData()`. Treat migration and startup changes carefully.
 
-**Auth** is JWT bearer (issuer/audience/key from `Jwt:*` config). The signing key (`Jwt:Key`) is **never committed**: supply it via user-secrets (local), the `Jwt__Key` env var (Docker/prod), or the AppHost `jwt-key` parameter (Aspire). `Program.cs` refuses to start if it is missing or under 32 bytes. See the README's "Configuring the JWT signing key". **Creating users is administrator-only** (`POST /api/Users/new`); the very first administrator is created through `SetupController` (`/api/Setup`), gated by a one-time setup code that `SetupCodeProvider` prints to the API console while no user exists, or that the operator supplies as `Setup:Code` where the console isn't visible, such as IIS (see the README's "First-run setup"). A configured code is locked out for 15 minutes after 5 wrong guesses; a generated one is replaced. **Password reset** is by one-time token (`PasswordResetService`): only its SHA-256 hash is stored, the emailed link carries it after a `#`, the public request always answers an empty 204, an administrator can create a token for a user when there is no email (`POST /api/Users/{publicId}/password-reset`), and the three anonymous reset endpoints are rate limited per IP (`password-reset` policy). All new passwords go through `PasswordPolicy` (12 characters minimum). See the README's "Password reset". The matching frontend behavior (silent refresh, token replay) is documented in the frontend guide.
+**Auth** is JWT bearer (issuer/audience/key from `Jwt:*` config). The signing key (`Jwt:Key`) is **never committed**: supply it via user-secrets (local), the `Jwt__Key` env var (Docker/prod), or the AppHost `jwt-key` parameter (Aspire). `Program.cs` refuses to start if it is missing or under 32 bytes. See the README's "Configuring the JWT signing key". **Creating users is administrator-only** (`POST /api/Users/new`); the very first administrator is created through `SetupController` (`/api/Setup`), gated by a one-time setup code that `SetupCodeProvider` prints to the API console while no user exists, or that the operator supplies as `Setup:Code` where the console isn't visible, such as IIS (see the README's "First-run setup"). A configured code is locked out for 15 minutes after 5 wrong guesses; a generated one is replaced. **Password reset** is by one-time token (`PasswordResetService`): only its SHA-256 hash is stored, the emailed link carries it after a `#`, the public request always answers an empty 204, an administrator can create a token for a user when there is no email (`POST /api/Users/{publicId}/password-reset`, in `PasswordResetsController`), and the three anonymous reset endpoints are rate limited per IP (`password-reset` policy). All new passwords go through `PasswordPolicy` (12 characters minimum). See the README's "Password reset". The matching frontend behavior (silent refresh, token replay) is documented in the frontend guide.
 
 ## The backend↔frontend contract
 

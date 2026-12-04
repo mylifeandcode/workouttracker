@@ -9,7 +9,8 @@ Use these instructions to make safe, minimal, and architecture-consistent change
 - `API/WorkoutTracker.Domain`: domain entities and core business objects.
 - `API/WorkoutTracker.Repository`: generic repository abstractions and implementations.
 - `API/WorkoutTracker.Data`: EF Core DbContext, migrations, and seed helpers.
-- `API/WorkoutTracker.Tests`: MSTest unit/integration tests.
+- `API/WorkoutTracker.AppHost` / `API/WorkoutTracker.ServiceDefaults`: .NET Aspire orchestration (SQL Server container, API, Angular dev server) and shared defaults.
+- `API/WorkoutTracker.Tests`: MSTest + Moq + Shouldly tests.
 - `workout-tracker`: Angular frontend app.
 
 ## Build, Run, and Test
@@ -19,7 +20,8 @@ Use these instructions to make safe, minimal, and architecture-consistent change
 - Build solution: `dotnet build WorkoutTracker.sln`
 - Build tests: `dotnet build WorkoutTracker.Tests/WorkoutTracker.Tests.csproj`
 - Run tests: `dotnet test WorkoutTracker.Tests/WorkoutTracker.Tests.csproj`
-- Run API: `dotnet run --project WorkoutTracker.API/WorkoutTracker.API.csproj`
+- Run API: `dotnet run --project WorkoutTracker.API/WorkoutTracker.API.csproj` (http://localhost:5600; requires a `Jwt:Key` of at least 32 bytes via user-secrets or the `Jwt__Key` env var)
+- Run everything under Aspire: `dotnet run --project WorkoutTracker.AppHost/WorkoutTracker.AppHost.csproj`
 
 ### Frontend (Angular) from `workout-tracker/`
 - Install dependencies: `npm ci`
@@ -27,6 +29,7 @@ Use these instructions to make safe, minimal, and architecture-consistent change
 - Build: `npm run build`
 - Unit tests: `npm run test`
 - Lint: `npm run lint`
+- E2E tests (Playwright, starts its own stack): `npm run e2e`
 - Generate API client (backend must be running on localhost:5600): `npm run gen-api-models`
 
 ## Architecture and Boundaries
@@ -47,21 +50,23 @@ Use these instructions to make safe, minimal, and architecture-consistent change
   - `*Mapper` -> registered as implemented interfaces (singletons)
 - When adding new service/repository/mapper types, follow suffix naming so registration works automatically.
 - `Program.cs` applies migrations and seed data on startup; treat startup and migration changes carefully.
+- Auth is JWT bearer. Creating users is administrator-only; the first administrator is created via `/api/Setup`. New passwords go through `PasswordPolicy`.
+- Domain model diagram: `docs/domain-model.md`.
 
 ## Frontend Conventions
 - Angular app is standalone/lazy-route oriented and uses feature folders under `src/app`.
-- Runtime API URL is loaded from `src/config.json`; avoid hardcoding API base URLs in feature code.
+- Angular 22, zoneless. Runtime API URL (`/api/`) is loaded from `src/config.json`; avoid hardcoding API base URLs in feature code.
 - Generated OpenAPI client lives in `src/app/api`; regenerate rather than hand-edit.
 - Unit tests run through the Angular unit-test builder configured with Vitest (`src/vitest.config.ts`).
 
 ## Pitfalls and Local Environment Notes
 - API connection string in `appsettings.json` is machine-specific; local overrides may be required.
-- Frontend defaults to `http://localhost:5600` in `src/config.json`; align API launch URL accordingly.
+- Frontend calls `/api/` same-origin; the dev server proxies it to `http://localhost:5600`. CORS is closed by default (`Cors:AllowedOrigins`).
 - HTTPS local cert trust may be required. See `DevCertInfo.txt`.
 - Avoid editing generated or runtime artifact folders unless explicitly requested:
   - `**/bin/**`
   - `**/obj/**`
-  - `API/TestResults/**`
+  - `API/WorkoutTracker.Tests/TestResults/**`
   - `workout-tracker/coverage/**`
   - `workout-tracker/dist/**`
   - `workout-tracker/src/app/api/**`
@@ -74,7 +79,8 @@ Use these instructions to make safe, minimal, and architecture-consistent change
 - Frontend runtime config: `workout-tracker/src/config.json`
 - OpenAPI generation config: `workout-tracker/openapi-ts.config.ts`
 - Dev HTTPS cert setup: `DevCertInfo.txt`
-- Frontend README (some sections are stale): `workout-tracker/README.md`
+- Frontend guide: `workout-tracker/CLAUDE.md` (README is stale)
+- Root guide: `CLAUDE.md`
 
 ## Change Quality Expectations
 - Prefer minimal diffs that preserve existing style and naming.
