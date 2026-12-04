@@ -167,6 +167,22 @@ describe('WorkoutEditComponent', () => {
     expect(component.workoutForm.exercises.length).toBe(startingNumberOfExercises + 1);
   });
 
+  it('should close the modal and remember the new row when an exercise is added', () => {
+    component.openModal();
+    const startingNumberOfExercises = component.workoutForm.exercises.length;
+
+    component.addExercise(<ExerciseDTO>{ id: 5, name: 'Row' });
+
+    expect(component.showExerciseSelectModal()).toBe(false);
+    expect(component.lastAddedIndex()).toBe(startingNumberOfExercises);
+  });
+
+  it('should forget the just-added row when exercises are reordered', () => {
+    component.addExercise(<ExerciseDTO>{ id: 5, name: 'Row' });
+    component.moveExerciseUp(1);
+    expect(component.lastAddedIndex()).toBeNull();
+  });
+
   it('should remove an exercise', () => {
     const startingNumberOfExercises = component.workoutForm.exercises.length;
     const firstExerciseId = component.workoutForm.exercises[0].id().value();

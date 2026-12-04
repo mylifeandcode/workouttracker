@@ -49,7 +49,7 @@
 
       <!-- TODO: Replace exercise edit code below with a child component -->
       @for (exerciseField of workoutForm.exercises; track $index) {
-        <div class="row exerciseRow">
+        <div class="row exerciseRow" [class.exercise-added]="$index === lastAddedIndex()">
 
           <div class="col-6">
             <input type="text" [formField]="exerciseField.exerciseName" class="exerciseName" />
@@ -123,8 +123,10 @@
   }
 </div>
 <!--Select Exercise Modal-->
-<nz-modal nzTitle="Select an Exercise" [nzFooter]="null" nzWidth="600px" [(nzVisible)]="showExerciseSelectModal" (nzOnCancel)="closeModal()">
-  <div *nzModalContent>
+<nz-modal nzTitle="Select an Exercise" [nzFooter]="null" nzWidth="min(720px, 94vw)" nzCentered
+  nzClassName="large-responsive-modal" [(nzVisible)]="showExerciseSelectModal"
+  (nzOnCancel)="closeModal()" (nzAfterClose)="revealAddedExercise()">
+  <div *nzModalContent class="large-responsive-modal-body">
     <wt-exercise-list-mini (exerciseSelected)="addExercise($event)" />
   </div>
 </nz-modal>

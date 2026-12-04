@@ -158,3 +158,45 @@ input[type=checkbox] {
   font-size: 0.8rem;
   padding: 4px 8px;
 }
+
+//Large modal that goes full-screen on phones (first used by the exercise picker in WorkoutEdit). Global because nz-modal renders in the CDK overlay,
+//outside the owning component's view encapsulation.
+.large-responsive-modal {
+  .ant-modal-body {
+    padding: 0;
+  }
+
+  .large-responsive-modal-body {
+    display: flex;
+    flex-direction: column;
+    height: 70vh;
+    height: 70dvh;
+  }
+
+  @media (max-width: 575px) {
+    &.ant-modal {
+      width: 100vw !important;
+      max-width: 100vw;
+      top: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ant-modal-content {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      border-radius: 0;
+    }
+
+    .ant-modal-body {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .large-responsive-modal-body {
+      height: 100%;
+    }
+  }
+}

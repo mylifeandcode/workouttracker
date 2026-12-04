@@ -64,7 +64,7 @@ export class WorkoutEditPage {
     return this.exerciseRow(index).getByRole('button').nth(2);
   }
 
-  /** Opens the exercise modal and picks an exercise by name from the mini list. */
+  /** Opens the exercise modal and picks an exercise by name from the mini list (which closes the modal). */
   async addExercise(exerciseName: string): Promise<void> {
     await this.addExerciseButton.click();
 
@@ -72,13 +72,13 @@ export class WorkoutEditPage {
 
     //The mini list pages at ten rows, so filter by name rather than hoping the exercise is on
     //page one. Its filter input is debounced, which Playwright's auto-waiting absorbs.
-    await modal.locator('thead input[type="text"]').fill(exerciseName);
+    await modal.getByRole('searchbox', { name: 'Search exercises' }).fill(exerciseName);
 
-    await modal.getByRole('link', { name: exerciseName, exact: true }).click();
+    //Each exercise is a button whose accessible name is its name plus its target-area tags,
+    //so match the name as a prefix rather than exactly.
+    await modal.getByRole('button', { name: exerciseName }).click();
 
-    //Selecting an exercise adds the row but leaves the modal open — addExercise() only updates
-    //the model, and closeModal() is wired to nzOnCancel. Dismiss it before touching the form again.
-    await this.page.locator('.ant-modal-close').click();
+    //Selecting an exercise adds the row and closes the modal itself.
     await modal.waitFor({ state: 'detached' });
   }
 

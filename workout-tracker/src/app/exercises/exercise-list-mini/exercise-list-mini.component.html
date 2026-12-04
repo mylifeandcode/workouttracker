@@ -1,45 +1,37 @@
-<nz-table #dt 
-  [nzFrontPagination]="false"
-  [nzShowSizeChanger]="true"
-  [nzTotal]="totalRecords()"
-  [nzPageSize]="10"
-  [nzLoading]="loading()"
-  [nzData]="exercises()"
-  (nzQueryParams)="getExercisesLazy($event)"
-  >
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Target Areas</th>
-    </tr>
-    <tr>
-      <th>
-        <input type="text" [(ngModel)]="_nameFilter" />
-      </th>
-      <th>
-        <nz-select 
-          [nzMaxTagCount]="3"
-          nzMode="multiple"
-          [nzMaxTagPlaceholder]="tagPlaceHolder"
-          nzPlaceHolder="Please select"
-          [(ngModel)]="_selectedTargetAreas" 
-          class="ms-2"
-          (ngModelChange)="targetAreasFilterChange($event)"
-          >
-          @for (targetArea of targetAreas(); track targetArea) {
-            <nz-option [nzLabel]="targetArea" [nzValue]="targetArea"></nz-option>
-          }
-        </nz-select>
-        <ng-template #tagPlaceHolder let-selectedList>and {{ selectedList.length }} more selected</ng-template>
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (exercise of dt.data; track exercise.id) {
-      <tr>
-        <td style="width: 40%"><a href="javascript:void(0)" class="exerciseName" (keypress.enter)="selectExercise(exercise)" (click)="selectExercise(exercise)">{{exercise.name}}</a></td>
-        <td [style]="{'overflow': 'visible'}">{{exercise.targetAreas}}</td>
-      </tr>
-    }
-  </tbody>
-</nz-table>
+<div class="filters">
+  <input #searchBox type="search" placeholder="Search exercises…" aria-label="Search exercises"
+    [value]="nameFilter()" (input)="nameFilter.set(searchBox.value)" />
+</div>
+
+<div class="chips" role="group" aria-label="Filter by target area">
+  <button type="button" class="chip" [class.on]="selectedTargetAreas().length === 0"
+    [attr.aria-pressed]="selectedTargetAreas().length === 0" (click)="clearTargetAreas()">All</button>
+  @for (targetArea of targetAreas(); track targetArea) {
+    <button type="button" class="chip" [class.on]="selectedTargetAreas().includes(targetArea)"
+      [attr.aria-pressed]="selectedTargetAreas().includes(targetArea)" (click)="toggleTargetArea(targetArea)">{{ targetArea }}</button>
+  }
+</div>
+
+<div class="list" [attr.aria-busy]="loading()">
+  @for (exercise of exercises(); track exercise.id) {
+    <button type="button" class="row" (click)="selectExercise(exercise)">
+      <span class="info">
+        <b>{{ exercise.name }}</b>
+        @for (area of splitTargetAreas(exercise); track area) {
+          <span class="area-tag">{{ area }}</span>
+        }
+      </span>
+      <span class="add" aria-hidden="true">+</span>
+    </button>
+  } @empty {
+    <p class="status">{{ loading() ? 'Loading…' : 'No exercises match.' }}</p>
+  }
+</div>
+
+<div class="pager">
+  <span>{{ firstShown() }}–{{ lastShown() }} of {{ totalRecords() }}</span>
+  <span>
+    <button type="button" (click)="previousPage()" [disabled]="!hasPrevious()">‹ Prev</button>
+    <button type="button" (click)="nextPage()" [disabled]="!hasNext()">Next ›</button>
+  </span>
+</div>

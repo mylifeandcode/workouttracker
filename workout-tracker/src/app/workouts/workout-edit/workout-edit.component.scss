@@ -20,6 +20,23 @@
     padding-bottom: 8px;
 }
 
+/* Briefly highlights the row just added from the exercise picker */
+.exercise-added {
+  animation: exercise-added-flash 2s ease-out;
+}
+
+@keyframes exercise-added-flash {
+  0% { background: #c7f9d4; box-shadow: 0 0 0 3px #34c759; }
+  100% { background: transparent; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-added {
+    animation: none;
+    background: #c7f9d4;
+  }
+}
+
 button.exerciseButton {
     margin-right: 4px;
 }

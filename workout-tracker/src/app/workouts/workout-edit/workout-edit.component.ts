@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { form, FormField, required, min, readonly, applyEach } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
@@ -45,6 +45,7 @@ export class WorkoutEditComponent extends CheckForUnsavedDataComponent implement
   private _route = inject(ActivatedRoute);
   private _workoutService = inject(WorkoutService);
   private _router = inject(Router);
+  private _host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   // Constants
   private static readonly DEFAULT_SET_TYPE = '0';
@@ -74,6 +75,7 @@ export class WorkoutEditComponent extends CheckForUnsavedDataComponent implement
   public loading = signal<boolean>(true);
   public infoMsg = signal<string | null>(null);
   public showExerciseSelectModal = signal<boolean>(false);
+  public lastAddedIndex = signal<number | null>(null); //Row to highlight/focus after the picker closes
 
   public fromViewRoute = signal<boolean>(false);
   public errorMsg = signal<string | null>(null);
@@ -111,14 +113,32 @@ export class WorkoutEditComponent extends CheckForUnsavedDataComponent implement
   }
 
   public addExercise(exercise: ExerciseDTO): void {
+    const newIndex = this.model().exercises.length;
     this.model.update(m => ({
       ...m,
       exercises: [...m.exercises, this.createExerciseModel(0, exercise.id, exercise.name)]
     }));
+    this.lastAddedIndex.set(newIndex);
+    this.closeModal(); //The new row is revealed from (nzAfterClose), once the modal is gone
+  }
+
+  public revealAddedExercise(): void {
+    //Called by the modal's (nzAfterClose). Doing this any earlier would have the modal's own
+    //focus restoration (back to the "Add Exercise" button) undo the focus we set here.
+    const index = this.lastAddedIndex();
+    if (index === null) return;
+
+    const row = this._host.nativeElement.querySelectorAll<HTMLElement>('.exerciseRow')[index];
+    if (!row) return;
+
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    row.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    row.querySelector<HTMLInputElement>('.number-of-sets')?.focus({ preventScroll: true });
   }
 
   public removeExercise(index: number): void {
     //Called by button click in template
+    this.lastAddedIndex.set(null);
     this.model.update(m => ({
       ...m,
       exercises: m.exercises.filter((_, i) => i !== index)
@@ -133,6 +153,7 @@ export class WorkoutEditComponent extends CheckForUnsavedDataComponent implement
 
   public moveExerciseDown(index: number): void {
     //Called by button click in template
+    this.lastAddedIndex.set(null);
     this.model.update(m => {
       if (index >= m.exercises.length - 1) return m;
       const exercises = [...m.exercises];
@@ -298,6 +319,7 @@ export class WorkoutEditComponent extends CheckForUnsavedDataComponent implement
   }
 
   private swapExercises(a: number, b: number): void {
+    this.lastAddedIndex.set(null); //Indices move, so the "just added" highlight would land on the wrong row
     this.model.update(m => {
       const exercises = [...m.exercises];
       [exercises[a], exercises[b]] = [exercises[b], exercises[a]];
