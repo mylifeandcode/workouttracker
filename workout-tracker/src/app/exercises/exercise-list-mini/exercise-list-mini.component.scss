@@ -83,12 +83,14 @@
     flex: none;
     width: 34px;
     height: 34px;
-    display: grid;
-    place-items: center;
     border: 1px solid #2563eb;
     border-radius: 50%;
     color: #2563eb;
-    font-size: 20px;
+    //The plus is drawn (two bars) rather than typed, so it's centered geometrically instead of
+    //depending on the font's glyph metrics, which sit it slightly off-center.
+    background:
+      linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
   }
 }
 
