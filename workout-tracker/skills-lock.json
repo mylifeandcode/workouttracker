@@ -1,17 +1,19 @@
 {
-  "version": 1,
   "skills": {
     "angular-developer": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "commit": "9dbf0c86713f2f8646945639e44596c719d1e578",
+      "computedHash": "900bf1e588493bff4fd75d385820906c48a5f18ef0b7e11e0b53d23f3ccc0a86",
       "skillPath": "angular-developer/SKILL.md",
-      "computedHash": "dc0d00affef561cd0181f5e2c38723fe645a1ecef591655d2b03ad95685812c9"
+      "source": "angular/skills",
+      "sourceType": "github"
     },
     "angular-new-app": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "commit": "9dbf0c86713f2f8646945639e44596c719d1e578",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
       "skillPath": "angular-new-app/SKILL.md",
-      "computedHash": "d9f712544847ab80ef7ed20043820afd275c394ca05340c2f20a0f051e35d945"
+      "source": "angular/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
