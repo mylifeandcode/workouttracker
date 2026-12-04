@@ -4,12 +4,12 @@
   @if (userSettingsLoaded()) {
     <form novalidate>
       <div class="row">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
           Use Suggestion Engine<br />
           <span class="description headroom">This feature provides suggestions for repetition and resistance amounts based on your previous performance of an exercise.</span><br />
           <span class="headroom"><small><strong>IMPORTANT: </strong>By enabling suggestions, you acknowledge suggestions are followed at your own risk.</small></span>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
           <nz-switch [formField]="userSettingsForm.recommendationsEnabled" id="useRecommendationEngine" class="align-middle" />
         </div>
       </div>
@@ -24,12 +24,12 @@
         </div>
       }
       <div class="row">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
           @if (userSettingsForm().invalid()) {
             <span class="error-text">Please enter the information required above to save settings.</span>
           }
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
           <button type="button" class="btn btn-save-settings" [disabled]="!userSettingsForm().dirty() || userSettingsForm().invalid() || saving()" (click)="saveSettings()">Save Settings</button>
         </div>
       </div>
@@ -38,10 +38,10 @@
 
   <h4 class="headroom">Security</h4>
   <div class="row">
-    <div class="col-4">
+    <div class="col-12 col-md-4">
       Change Password
     </div>
-    <div class="col-4">
+    <div class="col-12 col-md-4">
       <button class="btn btn-sm btn-change-password" routerLink="/user/change-password">Change Password</button>
     </div>
   </div>

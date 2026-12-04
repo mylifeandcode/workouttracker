@@ -11,7 +11,7 @@
     <div>
 
       <!--Set Header Row-->
-      <div class="row mt-2">
+      <div class="row mt-2 d-none d-md-flex">
         <div class="col-1">
           Set
         </div>
@@ -41,7 +41,8 @@
         <div class="col-md-12">
           <div class="exercise-row row" [style.backgroundColor]="($index % 2 === 0)?'#d3d3d3':'#ffffff'">
 
-            <div class="col-1 exercise-info-div">
+            <div class="col-12 col-md-1 exercise-info-div">
+              <span class="d-md-none cell-label">Set </span>
               {{$index + 1 }} {{setField.side().value() | exerciseSide}}
               @if (field().setType().value() == setTypeEnum.TIMED) {
                 <button
@@ -64,7 +65,8 @@
             </div>
 
             <!--Resistance Amount-->
-            <div class="col-4 exercise-info-div">
+            <div class="col-12 col-md-4 exercise-info-div">
+              <span class="d-md-none cell-label">Resistance</span>
 
               @if (field().resistanceType().value() < resistanceTypeEnum.RESISTANCE_BAND || field().resistanceType().value() == resistanceTypeEnum.OTHER) {
                 <input wtSelectOnFocus
@@ -98,7 +100,8 @@
             </div>
 
             <!--Duration-->
-            <div class="col-1">
+            <div class="col-6 col-md-1">
+              <span class="d-md-none cell-label">Duration</span>
               @if (field().setType().value() == setTypeEnum.REPETITION) {
                 <span class="exercise-info-span">N/A</span>
               } @else {
@@ -112,7 +115,8 @@
             </div>
 
             <!--Target Reps-->
-            <div class="col-1">
+            <div class="col-6 col-md-1">
+              <span class="d-md-none cell-label">Target Reps</span>
               @if (setField.involvesReps().value() == false) {
                 <span>N/A</span>
               } @else {
@@ -124,7 +128,8 @@
             </div>
 
             <!--Actual Reps-->
-            <div class="col-1">
+            <div class="col-6 col-md-1">
+              <span class="d-md-none cell-label">Actual Reps</span>
               @if (setField.involvesReps().value() == false) {
                 <span>N/A</span>
               } @else {
@@ -136,7 +141,8 @@
             </div>
 
             <!--Form Rating-->
-            <div class="col-2 exercise-dropdown-cell">
+            <div class="col-6 col-md-2 exercise-dropdown-cell">
+              <span class="d-md-none cell-label">Form</span>
               <select class="form-select" [formField]="setField.formRating">
                 <!--TODO: Set up differenty, this is just for POC-->
                 <option value="0">N/A</option>
@@ -149,7 +155,8 @@
             </div>
 
             <!--Range of Motion Rating-->
-            <div class="col-2 exercise-dropdown-cell">
+            <div class="col-6 col-md-2 exercise-dropdown-cell">
+              <span class="d-md-none cell-label">Range of Motion</span>
               <!--TODO: Remove the change handler and use the form's dirty/valid state instead-->
               <select class="form-select" [formField]="setField.rangeOfMotionRating" (change)="rangeOfMotionChanged()">
                 <!--TODO: Set up differenty, this is just for POC-->

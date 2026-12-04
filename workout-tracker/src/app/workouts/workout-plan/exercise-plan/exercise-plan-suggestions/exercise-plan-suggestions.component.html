@@ -7,10 +7,10 @@
   </div>
 
   <div class="d-flex pt-2 px-2 border-bottom">
-    <div style="width: 50%">
+    <div class="w-50">
       Resistance Amount
     </div>
-    <div style="width: 50%">
+    <div class="w-50">
       <strong>
         <span>{{field().resistanceType().value()==3 ? 'Body Weight' : field().recommendedResistanceAmount().value() | resistanceAmount:field().resistanceType().value()==2}}</span>
         @if (field().recommendedResistanceMakeup().value()) {

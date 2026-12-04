@@ -6,16 +6,16 @@
     </div>
   </div>
   <div class="row pt-3">
-    <div class="col-4"> <!--LEFT COLUMN-->
+    <div class="col-12 col-md-4"> <!--LEFT COLUMN-->
       <button class="btn btn-primary btn-fullWidth" (click)="testSoundService()">Test SoundService</button>
     </div>
-    <div class="col-4"> <!--CENTER COLUMN-->
+    <div class="col-12 col-md-4"> <!--CENTER COLUMN-->
       <button class="btn btn-info btn-fullWidth" (click)="testToast()">Test Toast</button>
       <p>
         <wt-duration [currentDuration]="duration()" (okClicked)="duration.set($event)" (cancelClicked)="duration.set(0)"></wt-duration>
       </p>
     </div>
-    <div class="col-4"> <!--RIGHT COLUMN-->
+    <div class="col-12 col-md-4"> <!--RIGHT COLUMN-->
       <button class="btn btn-danger btn-fullWidth" (click)="testCountdown()">Test Countdown</button>
       <nz-modal nzTitle="Timed Set Countdown" [(nzVisible)]="showCountdownModal" [nzFooter]="null" nzClosable="true"
         (nzOnCancel)="showCountdownModal.set(false)">
@@ -28,20 +28,20 @@
     </div>
   </div>
   <div class="row pt-3">
-    <div class="col-4">
+    <div class="col-12 col-md-4">
       Spinner: <nz-spin nzSize="large"></nz-spin>
     </div>
-    <div class="col-4">
+    <div class="col-12 col-md-4">
       <h3>Fonts</h3>
       <p>Regular</p>
       <p><i>Italic</i></p>
       <p><b>Bold</b></p>
       <p><strong>Strong</strong></p>
     </div>
-    <div class="col-4">
+    <div class="col-12 col-md-4">
       <h3>Multi-Select with Select/Deselect All</h3>
       <!--Note nzMaxTagCount to limit the number of tags displayed-->
-      <nz-select nzMode="multiple" [(ngModel)]="selectedValues" [nzMaxTagCount]="2" [nzDropdownRender]="selectAllTpl" style="width: 300px" nzPlaceHolder="Please select">
+      <nz-select nzMode="multiple" [(ngModel)]="selectedValues" [nzMaxTagCount]="2" [nzDropdownRender]="selectAllTpl" style="width: 100%; max-width: 300px" nzPlaceHolder="Please select">
         @for(option of options; track option.label) {
           <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
         }

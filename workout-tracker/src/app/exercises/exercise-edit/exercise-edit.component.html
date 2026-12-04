@@ -16,7 +16,7 @@
       <fieldset [disabled]="!editModeEnabled()">
         <div class="row bottom-padded">
 
-          <div class="col-9">
+          <div class="col-12 col-md-9">
             <label class="center-block"
               [class.has-error]="exerciseForm.name().touched() && exerciseForm.name().errors().length">
               Name
@@ -47,7 +47,7 @@
             }
           </div>
 
-          <div class="col-3 target-areas">
+          <div class="col-12 col-md-3 target-areas">
             <strong>Target Areas</strong>
 
             @if (exerciseForm.targetAreas().touched() && exerciseForm.targetAreas().errors().length) {
@@ -67,7 +67,7 @@
 
         </div>
         <div class="row bottom-padded">
-          <div class="col-3">
+          <div class="col-12 col-md-3">
             @if (resistanceTypes) {
               <label class="center-block" for="resistanceType">
                 Resistance Type
@@ -82,7 +82,7 @@
             }
           </div>
           @if (+exerciseForm.resistanceType().value() === resistanceTypeEnum.RESISTANCE_BAND) {
-            <div class="col-3">
+            <div class="col-12 col-md-3">
               <div class="pt-4">
                 <label><input type="checkbox" [formField]="exerciseForm.endToEnd"> End to End</label>
                 <small style="margin-left: 12px;"
@@ -93,7 +93,7 @@
           }
         </div>
         <div class="row bottom-padded">
-          <div class="col-3">
+          <div class="col-12 col-md-3">
             <div>
               <label><input type="checkbox" [formField]="exerciseForm.involvesReps"> Involves Repetitions</label> <small
                 style="margin-left: 12px;"
@@ -101,7 +101,7 @@
                 nzTooltipPlacement="right">(What's this?)</small>
             </div>
           </div>
-          <div class="col-3">
+          <div class="col-12 col-md-3">
             <div>
               <label><input type="checkbox" [formField]="exerciseForm.oneSided"> One Sided</label>
               <small style="margin-left: 12px;"
@@ -109,7 +109,7 @@
                 nzTooltipPlacement="right">(What's this?)</small>
             </div>
           </div>
-          <div class="col-3">
+          <div class="col-12 col-md-3">
             <div>
               <label><input type="checkbox" [formField]="exerciseForm.usesBilateralResistance"> Uses bilateral resistance</label>
               <small
@@ -123,7 +123,7 @@
           <h3>Instructions</h3>
         </div>
         <div class="row bottom-padded">
-          <div class="col-4">
+          <div class="col-12 col-md-4">
             <label class="center-block" for="howToPrepare"
               [class.has-error]="exerciseForm.setup().touched() && exerciseForm.setup().errors().length">
               Setup
@@ -141,7 +141,7 @@
               }
             }
           </div>
-          <div class="col-4">
+          <div class="col-12 col-md-4">
             <label class="center-block" for="howToPerform"
               [class.has-error]="exerciseForm.movement().touched() && exerciseForm.movement().errors().length">
               Movement
@@ -159,7 +159,7 @@
               }
             }
           </div>
-          <div class="col-4">
+          <div class="col-12 col-md-4">
             <label class="center-block" for="pointsToRemember"
               [class.has-error]="exerciseForm.pointsToRemember().touched() && exerciseForm.pointsToRemember().errors().length">
               Points to Remember
@@ -181,13 +181,13 @@
       </fieldset>
     </form>
     <div class="row bottom-padded">
-      <div class="col-2">
+      <div class="col-12 col-md-2">
         <span class="mild-right-margin align-middle">Enable Editing</span>
         <nz-switch id="editModeToggle" [(ngModel)]="editModeEnabled" class="align-middle" />
       </div>
 
       @if (editModeEnabled()) {
-        <div class="col-10">
+        <div class="col-12 col-md-10">
           <button type="button" [disabled]="exerciseForm().invalid() || saving()" (click)="saveExercise()"
             class="btn btn-save-exercise">Save</button>&nbsp;<span>{{infoMsg()}}</span>
             @if (exerciseForm().invalid()) {
@@ -198,7 +198,7 @@
     </div>
     <div class="row">
       @if (errorMsg()) {
-        <div class="col-4 error-text">
+        <div class="col-12 col-md-4 error-text">
           {{errorMsg()}}
         </div>
       }

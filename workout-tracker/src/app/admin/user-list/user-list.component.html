@@ -4,6 +4,7 @@
   @if (errorMsg(); as message) {
     <div class="alert alert-danger" role="alert">{{message}}</div>
   }
+  <div class="table-responsive">
   <table class="table table-striped">
     <thead>
       <tr>
@@ -35,6 +36,7 @@
       </tbody>
     }
   </table>
+  </div>
   <div class="row offset-md-11 col-md-1">
     <button type="button" class="btn btn-primary" routerLink="add">Add</button>
   </div>

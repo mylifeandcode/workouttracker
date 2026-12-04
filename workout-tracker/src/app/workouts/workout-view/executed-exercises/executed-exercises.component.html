@@ -12,7 +12,7 @@
     </div>
   </div>
 
-  <div class="row">
+  <div class="row d-none d-md-flex">
     <div class="col-1">
       Set
     </div>
@@ -41,11 +41,13 @@
   @for (exercise of executedExercises(); track exercise.id; let i = $index) {
     <div class="row" [style.backgroundColor]="(i % 2 === 0)?'#e9ecef':'#ffffff'">
 
-      <div class="col-1 exercise-info-div">
+      <div class="col-12 col-md-1 exercise-info-div">
+        <span class="d-md-none cell-label">Set </span>
         {{i + 1}} {{exercise.side | exerciseSide}}
       </div>
 
-      <div class="col-4 exercise-info-div">
+      <div class="col-12 col-md-4 exercise-info-div">
+        <span class="d-md-none cell-label">Resistance</span>
         @switch (exercise.resistanceType) {
           @case(2) {
             @if (exercise.resistanceMakeup != null) {
@@ -69,7 +71,8 @@
         }
       </div>
 
-      <div class="col-1">
+      <div class="col-6 col-md-1">
+        <span class="d-md-none cell-label">Duration</span>
         @if (exercise.setType == 0) {
           <span>N/A</span>
         } @else {
@@ -82,7 +85,8 @@
         }
       </div>
 
-      <div class="col-1">
+      <div class="col-6 col-md-1">
+        <span class="d-md-none cell-label">Target Reps</span>
         @if (exercise.involvesReps) {
           <span>{{exercise.targetRepCount}}</span>
         } @else {
@@ -91,7 +95,8 @@
       </div>
 
       @if (showResults()) {
-        <div class="col-1">
+        <div class="col-6 col-md-1">
+          <span class="d-md-none cell-label">Actual Reps</span>
           @if (exercise.involvesReps) {
             <span>{{exercise.actualRepCount}}</span>
           } @else {
@@ -99,11 +104,13 @@
           }
         </div>
   
-        <div class="col-2">
+        <div class="col-6 col-md-2">
+          <span class="d-md-none cell-label">Form</span>
           {{exercise.formRating | rating}}
         </div>
   
-        <div class="col-2">
+        <div class="col-6 col-md-2">
+          <span class="d-md-none cell-label">Range of Motion</span>
           {{exercise.rangeOfMotionRating | rating}}
         </div>
       }

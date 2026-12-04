@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import * as path from 'node:path';
 import { UserRole } from '../../src/app/api/types.gen';
 import type { User } from '../../src/app/api/types.gen';
@@ -22,7 +23,33 @@ export const API_URL = process.env['E2E_API_URL'] ?? 'http://localhost:5601';
  * that reason.
  */
 export const E2E_DB_CONNECTION = process.env['E2E_DB_CONNECTION']
-  ?? 'Server=.\\SQLEXPRESS;Database=WorkoutTrackerE2E;Trusted_Connection=True;TrustServerCertificate=true';
+  ?? `Server=${resolveLocalSqlServer()};Database=WorkoutTrackerE2E;Trusted_Connection=True;TrustServerCertificate=true`;
+
+/*
+ * Finds the local SQL Server to use when E2E_DB_CONNECTION isn't set. Dev machines differ: some run the default
+ * instance (".") and some run SQL Express (".\SQLEXPRESS"). Each candidate is probed with sqlcmd (which E2E needs anyway,
+ * see reset-database.mjs) and the first one that answers wins. The result is cached in the environment so the config and
+ * every worker process probe only once. If nothing answers, ".\SQLEXPRESS" is returned so the failure message from the
+ * database reset names a concrete server; set E2E_DB_CONNECTION to point elsewhere.
+ */
+function resolveLocalSqlServer(): string {
+  const cached = process.env['E2E_RESOLVED_SQL_SERVER'];
+  if (cached) return cached;
+
+  const candidates = ['.', '.\\SQLEXPRESS'];
+  const resolved = candidates.find(server => {
+    try {
+      //-l 3: give up on the login after 3 seconds, so a missing instance doesn't stall startup.
+      execFileSync('sqlcmd', ['-S', server, '-E', '-l', '3', '-b', '-Q', 'SELECT 1'], { stdio: 'ignore', timeout: 10_000 });
+      return true;
+    } catch {
+      return false;
+    }
+  }) ?? candidates[candidates.length - 1];
+
+  process.env['E2E_RESOLVED_SQL_SERVER'] = resolved;
+  return resolved;
+}
 
 export const AUTH_DIR = path.join(__dirname, '..', '.auth');
 export const PROVISIONED_USERS_FILE = path.join(AUTH_DIR, 'users.json');

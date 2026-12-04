@@ -3,7 +3,7 @@
 <div class="container-fluid">
   <form novalidate>
     <div class="row">
-      <div class="col-5">
+      <div class="col-12 col-md-5">
         <label for="workoutId">Select a Workout</label>&nbsp;
         <select id="workoutId" [formField]="form.workoutId">
           <option value="" disabled>Please Select</option>
@@ -14,7 +14,7 @@
           }
         </select>
       </div>
-      <div class="col-7 workout-count">
+      <div class="col-12 col-md-7 workout-count">
         <label for="workoutCount"># of Most Recent Workouts to Retrieve</label>&nbsp;
         <input id="workoutCount" [formField]="form.workoutCount" wtSelectOnFocus type="number" class="count" />
       </div>

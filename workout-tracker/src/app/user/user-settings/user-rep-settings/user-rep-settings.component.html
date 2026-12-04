@@ -1,8 +1,8 @@
 <div class="row headroom">
-    <div class="col-2">
+    <div class="col-12 col-md-2">
       <span class="faux-label">{{field().setType().value() == 0 ? "Repetition" : "Timed"}} Sets</span>
     </div>
-    <div class="col-1">
+    <div class="col-4 col-md-1">
         @if (field().setType().value() == setTypeEnum.TIMED) {
           <label>
             Duration
@@ -15,13 +15,13 @@
 
 
     </div>
-    <div class="col-1">
+    <div class="col-4 col-md-1">
       <label>Min Reps <input wtSelectOnFocus [formField]="field().minReps" type="number" /></label>
     </div>
-    <div class="col-1">
+    <div class="col-4 col-md-1">
       <label>Max Reps <input wtSelectOnFocus [formField]="field().maxReps" type="number" /></label>
     </div>
-    <div class="col-7">
+    <div class="col-12 col-md-7">
       <br />
       @if (rowState().errors().length || field().duration().errors().length) {
         <span class="error-text">

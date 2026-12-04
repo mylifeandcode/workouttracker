@@ -61,9 +61,9 @@
   </div>
   @if (!resource.isLoading() && resource.value().totalCount != null) {
     <div class="row mt-2 mb-2">
-      <div class="col-3">{{resource.value().totalCount}} total workout(s)</div>
+      <div class="col-12 col-md-3">{{resource.value().totalCount}} total workout(s)</div>
       @if (resource.value().totalCount == 0) {
-        <div class="col-9" style="font-style: italic">
+        <div class="col-12 col-md-9" style="font-style: italic">
           No workouts have been defined. Please create one using the "Add New" button below.
         </div>
       }

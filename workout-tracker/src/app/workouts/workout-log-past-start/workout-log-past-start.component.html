@@ -17,8 +17,8 @@
   } @else {
     <form>
       <div class="row a-little-space">
-        <div class="col-2">Select a Workout</div>
-        <div class="col-3">
+        <div class="col-12 col-md-2">Select a Workout</div>
+        <div class="col-12 col-md-3">
           <select [formField]="formGroup.workoutPublicId">
             <option value="" disabled selected>Choose a Workout</option>
             @for(workout of workouts(); track workout.id) {
@@ -28,20 +28,20 @@
             }
           </select>
         </div>
-        <div class="col-7">
+        <div class="col-12 col-md-7">
           @if (formGroup.workoutPublicId().dirty() && formGroup.workoutPublicId().errors().length) {
             <span class="text-danger">Required</span>
           }
         </div>
       </div>
       <div class="row a-little-space">
-        <div class="col-2">
+        <div class="col-12 col-md-2">
           <label for="startDateTime">Start Date/Time</label>
         </div>
-        <div class="col-3">
+        <div class="col-12 col-md-3">
           <input [formField]="formGroup.startDateTime" type="datetime-local" />
         </div>
-        <div class="col-7">
+        <div class="col-12 col-md-7">
           @if (formGroup.startDateTime().touched() || formGroup.startDateTime().dirty()) {
             @for (error of formGroup.startDateTime().errors(); track error.kind) {
               @if (error.kind === 'required') {
@@ -54,10 +54,10 @@
         </div>
       </div>
       <div class="row a-little-space">
-        <div class="col-2">
+        <div class="col-12 col-md-2">
           <label for="endDateTime">End Date/Time</label>
         </div>
-        <div class="col-3">
+        <div class="col-12 col-md-3">
           <p>
             <button type="button" [disabled]="formGroup.startDateTime().invalid()"
               class="btn-sm"
@@ -73,7 +73,7 @@
             <input id="endDateTime" [formField]="formGroup.endDateTime" type="datetime-local" />
           </p>
         </div>
-        <div class="col-7">
+        <div class="col-12 col-md-7">
           @if (formGroup.endDateTime().touched() || formGroup.endDateTime().dirty()) {
             @for (error of formGroup.endDateTime().errors(); track error.kind) {
               @if (error.kind === 'required') {
@@ -86,13 +86,13 @@
         </div>
       </div>
       <div class="row a-little-space">
-        <div class="offset-1 col-3">
+        <div class="col-12 offset-md-1 col-md-3">
           <!--type="button", not "submit": this form has no (ngSubmit) handler, so a submit button
               natively submits it, reloading the app and discarding the entered values.-->
           <button [disabled]="formGroup().invalid()" type="button" (click)="proceedToWorkoutEntry()"
             class="btn btn-enter-info">Enter Workout Information</button>
         </div>
-        <div class="col-8">
+        <div class="col-12 col-md-8">
           @if (formGroup.endDateTime().touched() || formGroup.endDateTime().dirty()) {
             @for (error of formGroup().errors(); track error.kind) {
               @if (error.kind === 'compareDates') {

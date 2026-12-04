@@ -83,3 +83,32 @@ select {
 .set-type-row {
   font-style: italic;
 }
+
+/* Below md the set row becomes a labelled card (header row is hidden), so the cells can't rely on fixed widths. */
+.cell-label {
+  display: block;
+  font-size: smaller;
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .exercise-row {
+    line-height: 1.5 !important;
+    padding-bottom: 8px;
+  }
+
+  .exercise-row .cell-label:first-child {
+    margin-top: 4px;
+  }
+
+  .exercise-row input,
+  .exercise-row select {
+    margin: 2px 0;
+    width: 100%;
+  }
+
+  .resistance-amount,
+  .reps {
+    width: 100%;
+  }
+}

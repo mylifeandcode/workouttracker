@@ -29,8 +29,9 @@ select.ng-invalid.ng-touched {
 }
 
 .wallpaper {
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh; //Accounts for mobile browser toolbars
+  width: 100%; //Not 100vw, which includes the scrollbar and causes horizontal scrolling
   position: relative;
   background-image: url('./assets/images/fitness-background.jpg');
   background-size: cover;
@@ -197,6 +198,38 @@ input[type=checkbox] {
 
     .large-responsive-modal-body {
       height: 100%;
+    }
+  }
+}
+
+//Tables scroll horizontally on narrow screens instead of crushing their columns. Global because ng-zorro's table
+//markup is rendered inside the table component, outside the owning component's view encapsulation.
+.ant-table-wrapper .ant-table-container {
+  overflow-x: auto;
+}
+
+.ant-table-wrapper .ant-table-content > table {
+  min-width: 560px;
+}
+
+//The resistance band transfer list (two 180px panels plus buttons) is wider than a phone. Stack the panels instead.
+@media (max-width: 575px) {
+  wt-resistance-band-select .ant-transfer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  wt-resistance-band-select .ant-transfer-list {
+    width: 100%;
+  }
+
+  wt-resistance-band-select .ant-transfer-operation {
+    flex-direction: row;
+    justify-content: center;
+    margin: 8px 0;
+
+    .anticon {
+      transform: rotate(90deg);
     }
   }
 }

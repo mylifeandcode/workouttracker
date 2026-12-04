@@ -7,7 +7,7 @@
 <div class="container-fluid form-group">
   @if (loading()) {
     <div class="row">
-      <div class="offset-5 col-1">
+      <div class="col-12 text-center">
         <nz-spin nzSize="large" />
       </div>
     </div>
@@ -28,12 +28,12 @@
       </div>
 
       <div class="row center-block bottom-padded">
-        <div class="col-2">
+        <div class="col-12 col-md-2">
           Exercises
         </div>
       </div>
 
-      <div class="row">
+      <div class="row d-none d-md-flex">
         <div class="col-6">Exercise Name</div>
         <div class="col-2">Number of Sets</div>
         <div class="col-2">Set Type</div>
@@ -51,16 +51,16 @@
       @for (exerciseField of workoutForm.exercises; track $index) {
         <div class="row exerciseRow" [class.exercise-added]="$index === lastAddedIndex()">
 
-          <div class="col-6">
+          <div class="col-12 col-md-6">
             <input type="text" [formField]="exerciseField.exerciseName" class="exerciseName" />
           </div>
-          <div class="col-2">
+          <div class="col-6 col-md-2">
             # of sets: <input type="number" wtSelectOnFocus [formField]="exerciseField.numberOfSets" class="number-of-sets" />
             @if (exerciseField.numberOfSets().invalid()) {
               <span class="error-text"><br />Must be > 0</span>
             }
           </div>
-          <div class="col-2">
+          <div class="col-6 col-md-2">
             <select [formField]="exerciseField.setType">
               <option value="0">Repetition</option>
               <option value="1">Timed</option>
@@ -70,7 +70,7 @@
             }
           </div>
           @if (editEnabled()) {
-            <div class="col-2">
+            <div class="col-12 col-md-2">
               <button type="button" class="btn btn-info btn-sm exerciseButton" (click)="moveExerciseUp($index)" [disabled]="$index == 0">
                 <i class="fa fa-arrow-up"></i>
               </button>
@@ -96,7 +96,7 @@
 
       <div class="row">
         @if (editEnabled()) {
-          <div class="col-8">
+          <div class="col-12 col-md-8">
             <button type="button" [disabled]="workoutForm().invalid() || saving()" (click)="saveWorkout()"
               class="btn btn-save-workout">Save</button>&nbsp;<span>{{infoMsg()}}</span>
             @if (workoutForm().touched() && workoutForm().invalid()) {
@@ -107,14 +107,14 @@
       </div>
 
       @if (errorMsg()) {
-        <div class="offset-2 col-4 error-text">
+        <div class="col-12 offset-md-2 col-md-4 error-text">
           {{errorMsg()}}
         </div>
       }
     </fieldset>
     <div class="row">
         @if (fromViewRoute()) {
-          <div class="col-2">
+          <div class="col-12 col-md-2">
             <span class="mild-right-margin align-middle">Enable Editing</span>
             <nz-switch id="editModeToggle" [(ngModel)]="editEnabled" class="align-middle" />
           </div>
