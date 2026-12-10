@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Router, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -7,9 +7,7 @@ import { SetupService } from '../../_services/setup/setup.service';
 /**
  * Sends everyone to the first-run setup page until the first administrator has been created.
  */
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class SetupRequiredGuard {
   private _setupService = inject(SetupService);
   private _router = inject(Router);

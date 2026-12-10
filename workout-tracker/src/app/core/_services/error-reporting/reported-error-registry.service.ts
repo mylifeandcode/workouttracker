@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
 /**
  * Tracks which error objects have already been surfaced to the user, so
@@ -18,7 +18,7 @@ import { Injectable } from '@angular/core';
  * Injectable rather than a module-level const so it resets with the injector between
  * specs instead of leaking state across them.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ReportedErrorRegistry {
 
   private _reported = new WeakSet<object>();

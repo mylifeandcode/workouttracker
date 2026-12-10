@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, WritableSignal, signal, inject } from '@angular/core';
+import { WritableSignal, signal, inject, Service } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { ConfigService } from '../config/config.service';
@@ -10,9 +10,7 @@ import { of } from 'rxjs';
 import { AuthTokenResultDTO, UserProfileDTO } from '../../../api';
 import { selfHandled } from '../../_http/http-error-context';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class AuthService {
   private _http = inject(HttpClient);
   private _configService = inject(ConfigService);

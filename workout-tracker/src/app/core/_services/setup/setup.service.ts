@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { FirstAdminRequestDTO, SetupStatusDTO } from '../../../api';
@@ -9,9 +9,7 @@ import { ConfigService } from '../config/config.service';
 /**
  * First-run setup: creating the first administrator on a system that has no users yet.
  */
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class SetupService {
   private _http = inject(HttpClient);
   private _configService = inject(ConfigService);

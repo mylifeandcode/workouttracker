@@ -1,4 +1,4 @@
-import { Injectable, Signal, inject } from '@angular/core';
+import { Signal, inject, Service } from '@angular/core';
 import { HttpClient, httpResource, HttpResourceRef, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -8,9 +8,7 @@ import { HTTP_OPTIONS } from '../../shared/constants/http-constants';
 import { DateSerializationService } from '../../core/_services/date-serialization/date-serialization.service';
 
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class WorkoutService {
   private _http = inject(HttpClient);
   private _configService = inject(ConfigService);

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { ApiBaseService } from '../../core/_services/api-base/api-base.service';
 import { ResistanceBandDTO } from '../../api';
 import { ResistanceBandIndividual } from '../models/resistance-band-individual';
@@ -7,9 +7,7 @@ import { map } from 'rxjs/operators';
 
 //TODO: Implement caching and cache-busting
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ResistanceBandService extends ApiBaseService<ResistanceBandDTO> {
 
   constructor() {

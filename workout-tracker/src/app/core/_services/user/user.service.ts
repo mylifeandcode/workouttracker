@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { User, UserOverview } from '../../../api';
@@ -7,9 +7,7 @@ import { PasswordResetTokenDTO, UserNewDTO, UserSettingsUpdateDTO, UserUpdateDTO
 import { HTTP_OPTIONS } from '../../../shared/constants/http-constants';
 
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class UserService extends ApiBaseService<User> {
 
   constructor() {

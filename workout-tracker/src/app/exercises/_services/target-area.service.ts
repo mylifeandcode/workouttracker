@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { mergeMap, shareReplay, take } from 'rxjs/operators';
@@ -13,9 +13,7 @@ import { TargetAreaDTO } from '../../api';
  * server-side), so only a cached getAll() is needed. This mirrors ApiBaseService's own
  * caching pattern at a smaller scale.
  */
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class TargetAreaService {
   private _http = inject(HttpClient);
   private _configService = inject(ConfigService);

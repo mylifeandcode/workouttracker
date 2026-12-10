@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { NzMessageService } from 'ng-zorro-antd/message';
 
@@ -14,7 +14,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
  * rendering a real notification (CDK overlay + animations + DOCUMENT) is fragile, so
  * every spec mocks this one service instead.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class NotificationService {
 
   private static readonly ERROR_DURATION_MS = 8_000;

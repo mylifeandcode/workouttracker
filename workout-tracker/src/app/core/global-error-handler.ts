@@ -1,4 +1,4 @@
-import { ErrorHandler, Injectable, Injector, inject } from '@angular/core';
+import { ErrorHandler, Injector, inject, Service } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NotificationService } from './_services/notification/notification.service';
 import { ReportedErrorRegistry } from './_services/error-reporting/reported-error-registry.service';
@@ -11,7 +11,7 @@ import { ReportedErrorRegistry } from './_services/error-reporting/reported-erro
  * Without this, a zoneless app reports unhandled errors to the console and nowhere
  * else — a component can fail silently and simply render nothing.
  */
-@Injectable()
+@Service({ autoProvided: false })
 export class GlobalErrorHandler implements ErrorHandler {
 
   /*

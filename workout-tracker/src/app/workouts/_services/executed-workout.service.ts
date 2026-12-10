@@ -1,13 +1,11 @@
 import { HttpResponse } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { ApiBaseService } from '../../core/_services/api-base/api-base.service';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { ExecutedExerciseDTO, ExecutedWorkoutDTO, ExecutedWorkoutSummaryDTO, PaginatedResultsOfExecutedWorkoutSummaryDTO } from '../../api';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ExecutedWorkoutService extends ApiBaseService<ExecutedWorkoutDTO> {
 
   constructor() {

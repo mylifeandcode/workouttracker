@@ -1,13 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { IHasAuditDates } from '../../../shared/interfaces/i-has-audit-dates';
 import { IMightHaveAuditDates } from '../../../shared/interfaces/i-might-have-audit-dates';
 import { IHasDateRange } from '../../../shared/interfaces/i-has-date-range';
 import { IMightHaveDateRange } from '../../../shared/interfaces/i-might-have-date-range';
 import { ExecutedWorkoutSummaryDTO } from '../../../api';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class DateSerializationService {
   public convertAuditDateStringsToDates<T extends IHasAuditDates | IMightHaveAuditDates>(obj: T): T {
     if (obj.createdDateTime) {

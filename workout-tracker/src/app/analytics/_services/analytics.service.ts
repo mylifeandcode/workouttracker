@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { ConfigService } from '../../core/_services/config/config.service';
 import { map, Observable } from 'rxjs';
 import { AnalyticsChartData } from '../_models/analytics-chart-data';
@@ -22,9 +22,7 @@ export enum METRICS_TYPE {
   Resistance
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class AnalyticsService {
   private _http = inject(HttpClient);
   private _configService = inject(ConfigService);

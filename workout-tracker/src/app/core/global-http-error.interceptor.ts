@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -40,7 +40,7 @@ import { SELF_HANDLED_HTTP_ERRORS } from './_http/http-error-context';
  * opt-out we'd notify about the raw 401 first. Callers that own their error
  * presentation pass selfHandled() instead.
  */
-@Injectable()
+@Service({ autoProvided: false })
 export class GlobalHttpErrorInterceptor implements HttpInterceptor {
 
   private _configService = inject(ConfigService);

@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Router, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -8,9 +8,7 @@ import { SetupService } from '../../_services/setup/setup.service';
 /**
  * Lets the first-run setup page open only while the first administrator doesn't exist yet.
  */
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class SetupAvailableGuard {
   private _setupService = inject(SetupService);
   private _authService = inject(AuthService);

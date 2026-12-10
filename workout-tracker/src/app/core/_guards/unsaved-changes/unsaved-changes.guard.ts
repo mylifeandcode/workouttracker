@@ -1,10 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
 import { CheckForUnsavedDataComponent } from '../../../shared/components/check-for-unsaved-data.component';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class UnsavedChangesGuard  {
   canDeactivate(component: CheckForUnsavedDataComponent): boolean {
     if (component.hasUnsavedData()) {

@@ -1,11 +1,9 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Router, UrlTree } from '@angular/router';
 import { AuthService } from '../../../core/_services/auth/auth.service';
 import { Observable } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class UserIsAdminGuard  {
   private _authService = inject(AuthService);
   private _router = inject(Router);

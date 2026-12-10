@@ -1,8 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ConfigService {
 
   static _configValues: Map<string, string | boolean | number> = new Map<string, string | boolean | number>(); //TODO: Re-evaluate static

@@ -1,10 +1,8 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { UrlTree, Router } from '@angular/router';
 import { AuthService } from '../../_services/auth/auth.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class UserNotSelectedGuard  {
   private _authService = inject(AuthService);
   private _router = inject(Router);

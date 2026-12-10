@@ -1,10 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
 //Based on example found at https://firstclassjs.com/persist-data-using-local-storage-and-angular/
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class LocalStorageService {
 
   private _localStorage: Storage;
